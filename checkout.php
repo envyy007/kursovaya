@@ -63,8 +63,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // не смогли одновременно забронировать последний остаток.
             $marks = implode(',', array_fill(0, count($ids), '?'));
             $lock = $pdo->prepare(
-                'SELECT id, name, price, quantity FROM cps_products
-                 WHERE id IN (' . $marks . ') ORDER BY id FOR UPDATE'
+                'SELECT p.id, p.name, p.price, p.quantity,
+                    COALESCE((
+                        SELECT pr.discount
+                        FROM cps_promotions pr
+                        JOIN cps_promotion_products pp ON pp.promotion_id = pr.id
+                        WHERE pp.product_id = p.id AND pr.date_start <= CURDATE() AND pr.date_end >= CURDATE()
+                        ORDER BY pr.discount DESC LIMIT 1
+                    ), 0) AS active_discount
+                 FROM cps_products p WHERE p.id IN (' . $marks . ') ORDER BY p.id FOR UPDATE'
             );
             $lock->execute($ids);
             $products = [];
@@ -86,11 +93,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $errors[] = 'Недостаточно товара «' . $products[$id]['name'] . '». Доступно: ' . (int)$products[$id]['quantity'] . ' шт.';
                     continue;
                 }
-                $lineTotal = (float)$products[$id]['price'] * $quantity;
+                $originalPrice = (float)$products[$id]['price'];
+                $discount = (float)$products[$id]['active_discount'];
+                $unitPrice = $discount > 0 ? discounted_price($originalPrice, $discount) : $originalPrice;
+                $lineTotal = $unitPrice * $quantity;
                 $orderLines[] = [
                     'id' => $id,
                     'name' => $products[$id]['name'],
-                    'price' => (float)$products[$id]['price'],
+                    'price' => $unitPrice,
                     'quantity' => $quantity,
                     'line_total' => $lineTotal
                 ];

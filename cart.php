@@ -89,7 +89,10 @@ require __DIR__ . '/includes/header.php';
                 </a>
                 <div class="cart-item-main">
                     <h3><a href="product.php?id=<?= (int)$item['id'] ?>"><?= e($item['name']) ?></a></h3>
-                    <div class="muted"><?= money($item['price']) ?> за шт.</div>
+                    <div class="muted">
+                        <?php if ((float)$item['discount_percent'] > 0): ?><del><?= money($item['original_price']) ?></del> · <?php endif; ?>
+                        <?= money($item['price']) ?> за шт.
+                    </div>
                     <?php if (!$item['is_available']): ?>
                         <p class="out-stock">Доступно сейчас: <?= (int)$item['quantity'] ?> шт. Измените количество.</p>
                     <?php else: ?>

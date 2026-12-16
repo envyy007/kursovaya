@@ -431,7 +431,14 @@ function get_cart_products($pdo)
 
     $marks = implode(',', array_fill(0, count($ids), '?'));
     $statement = $pdo->prepare(
-        'SELECT p.id, p.name, p.price, p.quantity, p.image
+        'SELECT p.id, p.name, p.price, p.quantity, p.image,
+                COALESCE((
+                    SELECT pr.discount
+                    FROM cps_promotions pr
+                    JOIN cps_promotion_products pp ON pp.promotion_id = pr.id
+                    WHERE pp.product_id = p.id AND pr.date_start <= CURDATE() AND pr.date_end >= CURDATE()
+                    ORDER BY pr.discount DESC LIMIT 1
+                ), 0) AS active_discount
          FROM cps_products p WHERE p.id IN (' . $marks . ')'
     );
     $statement->execute($ids);
@@ -439,6 +446,11 @@ function get_cart_products($pdo)
     foreach ($statement->fetchAll() as $product) {
         $id = (int)$product['id'];
         $requested = max(1, (int)($cart[$id] ?? $cart[(string)$id] ?? 1));
+        $originalPrice = (float)$product['price'];
+        $discount = (float)$product['active_discount'];
+        $product['original_price'] = $originalPrice;
+        $product['discount_percent'] = $discount;
+        $product['price'] = $discount > 0 ? discounted_price($originalPrice, $discount) : $originalPrice;
         $product['cart_quantity'] = $requested;
         $product['line_total'] = (float)$product['price'] * $requested;
         $product['is_available'] = (int)$product['quantity'] >= $requested && (int)$product['quantity'] > 0;
