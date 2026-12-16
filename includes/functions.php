@@ -342,7 +342,13 @@ function delete_uploaded_image($filename, $config)
 /** Возвращает URL изображения товара или общую заглушку. */
 function product_image_url($image)
 {
-    return $image ? 'uploads/' . rawurlencode($image) : 'assets/no-image.svg';
+    if (!$image) {
+        return 'assets/no-image.svg';
+    }
+    if (preg_match('~^https?://~i', (string)$image)) {
+        return (string)$image;
+    }
+    return 'uploads/' . rawurlencode($image);
 }
 
 /** Рисует пагинацию, не теряя остальные GET-фильтры. */

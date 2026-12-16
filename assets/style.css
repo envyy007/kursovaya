@@ -1,7 +1,7 @@
 /* Базовые стили каталога CPS: без фреймворков, чтобы правила было легко объяснить. */
 :root{--blue:#2764e7;--blue-dark:#1746ae;--ink:#172033;--muted:#758096;--line:#e6eaf1;--bg:#f6f8fc;--white:#fff;--green:#16845b;--red:#c24747;--shadow:0 10px 30px rgba(26,42,75,.07)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,sans-serif}
+body{min-height:100vh;margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,sans-serif}
 a{color:var(--blue);text-decoration:none}
 a:hover{color:var(--blue-dark)}
 img{max-width:100%;display:block}
@@ -15,8 +15,8 @@ img{max-width:100%;display:block}
 .main-nav a{font-size:14px;color:#374258}
 .main-nav .nav-admin{color:var(--blue);font-weight:700}
 .menu-toggle{display:none;border:0;background:none;font-size:25px}
-.main-content{min-height:68vh;padding-top:30px;padding-bottom:60px}
-.site-footer{background:#121c31;color:#cbd3e2;padding:25px 0}
+.main-content{flex:1 0 auto;padding-top:30px;padding-bottom:60px}
+.site-footer{flex-shrink:0;background:#121c31;color:#cbd3e2;padding:25px 0}
 .footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:13px}
 .hero{background:linear-gradient(120deg,#172e5c,#2865d9);border-radius:24px;padding:55px;color:white;display:grid;grid-template-columns:1.2fr 1fr;gap:35px;align-items:center}
 .hero h1{font-size:38px;line-height:1.14;max-width:650px;margin:12px 0}

@@ -153,7 +153,7 @@ require __DIR__ . '/../includes/admin_header.php';
         <div class="form-field"><label>Главное фото (JPG, PNG, WebP; до 2 МБ)</label><input type="file" name="image" accept=".jpg,.jpeg,.png,.webp"></div>
     </div>
     <div class="form-field"><label>Описание</label><textarea name="description" rows="4"><?= e($data['description']) ?></textarea></div>
-    <?php if ($data['image']): ?><p class="muted">Текущее фото: <a href="../<?= e(product_image_url($data['image'])) ?>" target="_blank">открыть</a>. Новое фото заменит его.</p><?php endif; ?>
+    <?php if ($data['image']): $currentImageUrl = product_image_url($data['image']); ?><p class="muted">Текущее фото: <a href="<?= e(preg_match('~^https?://~i', $currentImageUrl) ? $currentImageUrl : '../' . $currentImageUrl) ?>" target="_blank" rel="noopener">открыть</a>. Новое загруженное фото заменит его.</p><?php endif; ?>
     <div class="form-field"><label>Дополнительные фотографии (до 3 новых)</label><input type="file" name="additional_images[]" multiple accept=".jpg,.jpeg,.png,.webp"></div>
     <?php if ($existingPhotos): ?><p class="muted">В галерее уже есть: <?= count($existingPhotos) ?> фото. При сохранении можно добавить ещё.</p><?php endif; ?>
     <h3>Характеристики</h3>
