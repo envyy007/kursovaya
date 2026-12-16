@@ -44,6 +44,7 @@ require __DIR__ . '/includes/header.php';
                             <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
                             <button class="button button-light button-small" type="submit">Убрать</button>
                         </form>
+                        <?php render_cart_button((int)$product['id'], (int)$product['quantity']); ?>
                     </div>
                 </article>
             <?php endforeach; ?>

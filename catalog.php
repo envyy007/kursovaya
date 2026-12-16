@@ -103,6 +103,7 @@ require __DIR__ . '/includes/header.php';
                                 <?= $product['quantity'] > 0 ? 'В наличии' : 'Нет в наличии' ?>
                             </span>
                             <a class="button button-light button-small" href="product.php?id=<?= (int)$product['id'] ?>">Подробнее</a>
+                    <?php render_cart_button((int)$product['id'], (int)$product['quantity']); ?>
                         </div>
                     </article>
                 <?php endforeach; ?>

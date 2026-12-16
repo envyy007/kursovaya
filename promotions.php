@@ -38,6 +38,7 @@ require __DIR__ . '/includes/header.php';
                             <del class="muted"><?= money($product['price']) ?></del>
                             <strong class="price"><?= money(discounted_price($product['price'], $promotion['discount'])) ?></strong>
                             <span class="<?= $product['quantity'] > 0 ? 'stock' : 'out-stock' ?>"><?= $product['quantity'] > 0 ? 'В наличии' : 'Нет в наличии' ?></span>
+                            <?php render_cart_button((int)$product['id'], (int)$product['quantity']); ?>
                         </div>
                     </article>
                 <?php endforeach; ?>

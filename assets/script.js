@@ -31,3 +31,22 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 });
+
+    // Адрес нужен только при выборе доставки; для самовывоза поле скрыто.
+    const addressField = document.getElementById('delivery-address-field');
+    const addressInput = document.getElementById('delivery_address');
+    const fulfillmentRadios = document.querySelectorAll('input[name="fulfillment_method"]');
+    if (addressField && fulfillmentRadios.length) {
+        const syncDeliveryAddress = function () {
+            const selected = document.querySelector('input[name="fulfillment_method"]:checked');
+            const needsAddress = selected && selected.value === 'delivery';
+            addressField.hidden = !needsAddress;
+            if (addressInput) {
+                addressInput.required = !!needsAddress;
+            }
+        };
+        fulfillmentRadios.forEach(function (radio) {
+            radio.addEventListener('change', syncDeliveryAddress);
+        });
+        syncDeliveryAddress();
+    }

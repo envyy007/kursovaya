@@ -101,6 +101,18 @@ require __DIR__ . '/includes/header.php';
             <?= $product['quantity'] > 0 ? 'В наличии: ' . (int)$product['quantity'] . ' шт.' : 'Нет в наличии' ?>
         </p>
         <p><?= nl2br(e($product['description'])) ?></p>
+        <?php if ((int)$product['quantity'] > 0): ?>
+            <form class="product-buy-form" action="cart.php" method="post">
+                <?php csrf_field(); ?>
+                <input type="hidden" name="action" value="add">
+                <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
+                <label for="buy-quantity">Количество</label>
+                <input id="buy-quantity" type="number" name="quantity" value="1" min="1" max="<?= (int)$product['quantity'] ?>">
+                <button class="button" type="submit">В корзину</button>
+            </form>
+        <?php else: ?>
+            <p class="out-stock">Товар временно недоступен для заказа.</p>
+        <?php endif; ?>
         <?php if (current_client_id()): ?>
             <form method="post">
                 <?php csrf_field(); ?>
