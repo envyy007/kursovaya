@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
-});
+
 
     // Адрес нужен только при выборе доставки; для самовывоза поле скрыто.
     const addressField = document.getElementById('delivery-address-field');
@@ -50,3 +50,4 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         syncDeliveryAddress();
     }
+});
