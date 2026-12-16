@@ -382,6 +382,101 @@ function getProductCharacteristics($pdo, $productId)
 }
 
 
+/**
+ * Количество единиц в корзине текущей сессии. Корзина доступна и гостям.
+ */
+function cart_count()
+{
+    $count = 0;
+    foreach (($_SESSION['cart'] ?? []) as $quantity) {
+        $count += max(0, (int)$quantity);
+    }
+    return $count;
+}
+
+/** Добавляет форму «В корзину» в карточку товара. */
+function render_cart_button($productId, $available)
+{
+    if ((int)$available < 1) {
+        echo '<button class="button button-small card-cart-button" type="button" disabled>Нет в наличии</button>';
+        return;
+    }
+    echo '<form class="card-cart-form" action="cart.php" method="post">';
+    csrf_field();
+    echo '<input type="hidden" name="action" value="add">';
+    echo '<input type="hidden" name="product_id" value="' . (int)$productId . '">';
+    echo '<input type="hidden" name="quantity" value="1">';
+    echo '<button class="button button-small" type="submit">В корзину</button>';
+    echo '</form>';
+}
+
+/**
+ * Загружает товары корзины из БД и рассчитывает суммы.
+ * Название и цена берутся из текущих записей каталога.
+ */
+function get_cart_products($pdo)
+{
+    $cart = $_SESSION['cart'] ?? [];
+    $ids = [];
+    foreach ($cart as $id => $quantity) {
+        $id = (int)$id;
+        if ($id > 0 && (int)$quantity > 0) {
+            $ids[] = $id;
+        }
+    }
+
+    if (!$ids) {
+        return ['items' => [], 'total' => 0.0, 'count' => 0];
+    }
+
+    $marks = implode(',', array_fill(0, count($ids), '?'));
+    $statement = $pdo->prepare(
+        'SELECT p.id, p.name, p.price, p.quantity, p.image,
+                COALESCE((
+                    SELECT pr.discount
+                    FROM cps_promotions pr
+                    JOIN cps_promotion_products pp ON pp.promotion_id = pr.id
+                    WHERE pp.product_id = p.id AND pr.date_start <= CURDATE() AND pr.date_end >= CURDATE()
+                    ORDER BY pr.discount DESC LIMIT 1
+                ), 0) AS active_discount
+         FROM cps_products p WHERE p.id IN (' . $marks . ')'
+    );
+    $statement->execute($ids);
+    $found = [];
+    foreach ($statement->fetchAll() as $product) {
+        $id = (int)$product['id'];
+        $requested = max(1, (int)($cart[$id] ?? $cart[(string)$id] ?? 1));
+        $originalPrice = (float)$product['price'];
+        $discount = (float)$product['active_discount'];
+        $product['original_price'] = $originalPrice;
+        $product['discount_percent'] = $discount;
+        $product['price'] = $discount > 0 ? discounted_price($originalPrice, $discount) : $originalPrice;
+        $product['cart_quantity'] = $requested;
+        $product['line_total'] = (float)$product['price'] * $requested;
+        $product['is_available'] = (int)$product['quantity'] >= $requested && (int)$product['quantity'] > 0;
+        $found[$id] = $product;
+    }
+
+    foreach ($ids as $id) {
+        if (!isset($found[$id])) {
+            unset($_SESSION['cart'][$id]);
+        }
+    }
+
+    $items = [];
+    $total = 0.0;
+    $count = 0;
+    foreach ($ids as $id) {
+        if (!isset($found[$id])) {
+            continue;
+        }
+        $items[] = $found[$id];
+        $total += $found[$id]['line_total'];
+        $count += $found[$id]['cart_quantity'];
+    }
+    return ['items' => $items, 'total' => $total, 'count' => $count];
+}
+
 /** Закрывает административные страницы от посетителей без входа сотрудника. */
 function require_staff()
 {
