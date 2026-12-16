@@ -149,22 +149,22 @@ INSERT INTO cps_suppliers (id, name, contact_person, phone, email) VALUES
 (3, 'ЭлектроПоставка', 'Сергей Волков', '+7 900 333-44-55', 'sales@example.test');
 
 INSERT INTO cps_products (id, name, description, price, quantity, category_id, supplier_id, image) VALUES
-(1, 'Смартфон Nova X', 'Сбалансированный смартфон с ярким экраном и хорошей камерой.', 28990, 12, 5, 1, 'https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=900&q=85'),
+(1, 'Смартфон Nova X', 'Сбалансированный смартфон с ярким экраном и хорошей камерой.', 28990, 12, 5, 1, 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85'),
 (2, 'Смартфон Galaxy A55', 'Универсальный смартфон для повседневных задач.', 34990, 7, 5, 2, 'https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=900&q=85'),
-(3, 'Смартфон Pixel 8a', 'Смартфон с чистой операционной системой и качественной камерой.', 42990, 0, 5, 2, 'https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=900&q=85'),
+(3, 'Смартфон Pixel 8a', 'Смартфон с чистой операционной системой и качественной камерой.', 42990, 0, 5, 2, 'https://images.unsplash.com/photo-1512941932546-aa9528e1f7c1?auto=format&fit=crop&w=900&q=85'),
 (4, 'Планшет Tab Air 11', 'Планшет с экраном 11 дюймов для учёбы и просмотра видео.', 25990, 5, 6, 1, 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=85'),
-(5, 'Планшет Pad Pro', 'Производительный планшет с поддержкой стилуса.', 48990, 3, 6, 3, 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=85'),
+(5, 'Планшет Pad Pro', 'Производительный планшет с поддержкой стилуса.', 48990, 3, 6, 3, 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=85'),
 (6, 'Ноутбук WorkBook 15', 'Ноутбук для офисных задач, обучения и интернета.', 57990, 8, 7, 1, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85'),
-(7, 'Ноутбук GameBook 16', 'Мощный ноутбук для игр и работы с графикой.', 119990, 2, 7, 2, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85'),
-(8, 'Ноутбук Light 14', 'Лёгкий ноутбук с длительным временем автономной работы.', 69990, 0, 7, 3, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=85'),
+(7, 'Ноутбук GameBook 16', 'Мощный ноутбук для игр и работы с графикой.', 119990, 2, 7, 2, 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=85'),
+(8, 'Ноутбук Light 14', 'Лёгкий ноутбук с длительным временем автономной работы.', 69990, 0, 7, 3, 'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=900&q=85'),
 (9, 'Телевизор Vision 43', 'Телевизор с диагональю 43 дюйма и разрешением 4K.', 32990, 4, 8, 1, 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85'),
-(10, 'Телевизор Vision 55', 'Большой экран для фильмов и спортивных трансляций.', 54990, 2, 8, 2, 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85'),
+(10, 'Телевизор Vision 55', 'Большой экран для фильмов и спортивных трансляций.', 54990, 2, 8, 2, 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=900&q=85'),
 (11, 'Наушники SoundBuds', 'Беспроводные наушники с компактным зарядным футляром.', 5990, 18, 9, 2, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85'),
-(12, 'Наушники Studio Pro', 'Полноразмерные наушники для музыки и звонков.', 12990, 0, 9, 3, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85'),
-(13, 'Зарядное устройство Fast 30W', 'Компактный адаптер быстрой зарядки мощностью 30 Вт.', 1490, 25, 10, 1, 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&q=85'),
+(12, 'Наушники Studio Pro', 'Полноразмерные наушники для музыки и звонков.', 12990, 0, 9, 3, 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=85'),
+(13, 'Зарядное устройство Fast 30W', 'Компактный адаптер быстрой зарядки мощностью 30 Вт.', 1490, 25, 10, 1, 'https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=900&q=85'),
 (14, 'Зарядное устройство Dual 65W', 'Адаптер с двумя портами для зарядки нескольких устройств.', 3490, 9, 10, 3, 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=900&q=85'),
 (15, 'Кабель USB-C 2 м', 'Прочный кабель USB-C для зарядки и передачи данных.', 790, 0, 10, 2, 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=85'),
-(16, 'Наушники Bass Lite', 'Лёгкая гарнитура с микрофоном для ежедневного использования.', 2490, 14, 9, 1, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85');
+(16, 'Наушники Bass Lite', 'Лёгкая гарнитура с микрофоном для ежедневного использования.', 2490, 14, 9, 1, 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85');
 
 -- Для каждой позиции указаны бренд, модель и ещё две понятные характеристики.
 INSERT INTO cps_characteristics (product_id, name, value) VALUES
