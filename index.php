@@ -11,7 +11,7 @@ $categories = $pdo->query('SELECT c.id, c.name, c.description, COUNT(p.id) AS pr
     GROUP BY c.id ORDER BY c.name')->fetchAll();
 
 $popular = getProducts($pdo, ['sort' => 'popular', 'page' => 1]);
-$popularProducts = array_slice($popular['items'], 0, 8);
+$popularProducts = array_slice($popular['items'], 0, 6);
 
 require __DIR__ . '/includes/header.php';
 ?>
